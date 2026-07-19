@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Attendance System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY WITH BACKGROUND IMAGE */
+body {
+    min-height: 100vh;
+    background: 
+      linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.9)),
+      url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* FLOATING CIRCLES */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    animation: float 6s infinite ease-in-out;
+}
+
+.circle:nth-child(1) {
+    width: 120px; height: 120px;
+    top: 10%; left: 15%;
+}
+
+.circle:nth-child(2) {
+    width: 80px; height: 80px;
+    bottom: 15%; right: 20%;
+    animation-delay: 2s;
+}
+
+.circle:nth-child(3) {
+    width: 60px; height: 60px;
+    top: 60%; left: 70%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00e0ff;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    width: 0%;
+    height: 2px;
+    background: #00e0ff;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* MAIN CARD */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 520px;
+    text-align: center;
+    padding: 45px;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* HERO IMAGE */
+.hero-img {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(0,224,255,0.4);
+    border: 2px solid rgba(0,224,255,0.3);
+}
+
+.hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TITLE */
+.container h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #00e0ff;
+}
+
+/* SUBTEXT */
+.container p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: 0.85;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 12px 28px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #00e0ff, #00bfff);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px #00e0ff;
+}
+
+/* TIME */
+.time-box {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* FOOTER */
+footer {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING DESIGN -->
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">📊 Smart Attendance</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+</div>
+
+<!-- MAIN CARD -->
+<div class="container">
+
+    <!-- HERO IMAGE -->
+    <div class="hero-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI System">
+    </div>
+
+    <h1>Smart Attendance</h1>
+    <p>Face Recognition • QR • Smart Tracking</p>
+
+    <button class="btn" onclick="login()">Login</button>
+    <button class="btn" onclick="register()">Register</button>
+
+    <div class="time-box" id="time"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Smart Attendance System
+</footer>
+
+<script>
+function login() {
+    window.location.href = "/login";
+}
+
+function register() {
+    window.location.href = "/register";
+}
+
+function updateTime() {
+    let now = new Date();
+    document.getElementById("time").innerHTML =
+        now.toLocaleDateString() + " | " + now.toLocaleTimeString();
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>

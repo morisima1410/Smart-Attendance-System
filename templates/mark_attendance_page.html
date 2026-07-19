@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Attendance</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    width:450px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h2{
+    margin-bottom:20px;
+    color:#00e0ff;
+}
+
+video{
+    width:100%;
+    border-radius:12px;
+    border:2px solid #00e0ff;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#00e0ff;
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#00bfff;
+}
+
+.back{
+    display:inline-block;
+    margin-top:15px;
+    color:#00e0ff;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📷 Face Attendance</h2>
+
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <button class="btn" onclick="capture()">
+        Mark Attendance
+    </button>
+
+    <br>
+
+    <a href="/dashboard" class="back">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+
+// =====================
+// CAMERA START
+// =====================
+let streamRef = null;
+
+navigator.mediaDevices.getUserMedia({
+    video: { width: 640, height: 480 }
+})
+.then(stream => {
+    streamRef = stream;
+    document.getElementById("video").srcObject = stream;
+})
+.catch(() => {
+    alert("Camera permission denied");
+});
+
+
+// =====================
+// CAPTURE FUNCTION (FAST UX)
+// =====================
+async function capture(){
+
+    let btn = document.querySelector(".btn");
+
+    btn.innerText = "Checking Face... ⏳";
+    btn.disabled = true;
+
+    let video = document.getElementById("video");
+    let canvas = document.getElementById("canvas");
+
+    canvas.width = 640;
+    canvas.height = 480;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, 640, 480);
+
+    // faster encoding
+    let image = canvas.toDataURL("image/jpeg", 0.8);
+
+    try {
+
+        let res = await fetch("/mark_attendance", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ image })
+        });
+
+        let data = await res.json();
+
+        alert(data.msg);
+
+        // UI feedback
+        if(data.status === "success"){
+            btn.innerText = "✔ Marked";
+            btn.style.background = "green";
+        }
+        else if(data.status === "warning"){
+            btn.innerText = "Already Marked";
+            btn.style.background = "orange";
+        }
+        else{
+            btn.innerText = "Try Again";
+            btn.style.background = "#00e0ff";
+        }
+
+        // stop camera after success (IMPORTANT BOOST)
+        if(streamRef && data.status === "success"){
+            streamRef.getTracks().forEach(track => track.stop());
+        }
+
+        setTimeout(()=>{
+            window.location.href = "/dashboard";
+        },1200);
+
+    }
+    catch(err){
+        alert("Server Error");
+        console.log(err);
+
+        btn.innerText = "Try Again";
+        btn.disabled = false;
+    }
+}
+
+</script>
+
+</body>
+</html>

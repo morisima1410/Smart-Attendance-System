@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About - Smart Attendance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND IMAGE */
+body{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.9)),
+      url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00e0ff;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    width:0%;
+    height:2px;
+    background:#00e0ff;
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* CONTAINER */
+.container{
+    max-width:900px;
+    margin:80px auto;
+    padding:40px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* HERO IMAGE */
+.hero-img{
+    width:120px;
+    height:120px;
+    margin:0 auto 20px;
+    border-radius:20px;
+    overflow:hidden;
+    border:2px solid rgba(0,224,255,0.3);
+    box-shadow:0 0 20px rgba(0,224,255,0.3);
+}
+
+.hero-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* TITLE */
+.container h1{
+    text-align:center;
+    color:#00e0ff;
+    margin-bottom:20px;
+}
+
+/* TEXT */
+.container p{
+    line-height:1.7;
+    margin-bottom:15px;
+    opacity:0.9;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+/* FEATURE BOX */
+.feature-box{
+    background:rgba(0,0,0,0.3);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.feature-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 20px rgba(0,224,255,0.15);
+}
+
+.feature-box h3{
+    color:#00e0ff;
+    margin-bottom:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    width:fit-content;
+    margin:30px auto 0;
+    padding:10px 20px;
+    border-radius:25px;
+    background:#00e0ff;
+    color:black;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00bfff;
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">📊 Smart Attendance</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- HERO IMAGE -->
+    <div class="hero-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI System">
+    </div>
+
+    <h1>About Smart Attendance System</h1>
+
+    <p>
+        Smart Attendance System is a modern web-based application designed to simplify 
+        attendance management using advanced technologies like Face Recognition and real-time tracking.
+    </p>
+
+    <p>
+        This system eliminates manual attendance marking and reduces errors by using automated 
+        verification methods. It is ideal for schools, colleges, and organizations.
+    </p>
+
+    <p>
+        Built using Flask, Firebase, and AI-based face recognition, the system ensures security, 
+        accuracy, and efficiency in attendance management.
+    </p>
+
+    <!-- FEATURES -->
+    <div class="features">
+
+        <div class="feature-box">
+            <h3>🎯 Face Recognition</h3>
+            <p>Automatic attendance using AI-based face detection</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚡ Real-time Data</h3>
+            <p>Instant attendance updates using Firebase</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📊 Admin Dashboard</h3>
+            <p>Manage users and view reports easily</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔐 Secure System</h3>
+            <p>Encrypted login and safe data handling</p>
+        </div>
+
+    </div>
+
+    <a href="/" class="btn">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Monthly Report</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI;
+}
+
+/* BACKGROUND IMAGE */
+body{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.9)),
+      url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+/* TITLE */
+h2{
+    color:#00e0ff;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+/* TABLE */
+table{
+    margin:30px auto;
+    border-collapse:collapse;
+    width:65%;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+th{
+    background:rgba(30,58,138,0.7);
+    color:#00e0ff;
+    padding:14px;
+    font-size:16px;
+}
+
+/* CELLS */
+td{
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* ROW HOVER */
+tr:hover td{
+    background:rgba(0,224,255,0.08);
+    transition:0.3s;
+}
+
+/* BACK LINK BUTTON */
+a{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:#00e0ff;
+    color:black;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+a:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00e0ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>📊 Monthly Report - {{ username }}</h2>
+
+<table>
+<tr>
+    <th>Month</th>
+    <th>Present Days</th>
+</tr>
+
+{% for month, count in report.items() %}
+<tr>
+    <td>{{ month }}</td>
+    <td>{{ count }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/admin">⬅ Back to Dashboard</a>
+
+</body>
+</html>

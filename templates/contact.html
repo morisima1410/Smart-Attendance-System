@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact - Smart Attendance</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND IMAGE */
+body{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.9)),
+      url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    color:#00e0ff;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.3s;
+    position:relative;
+}
+
+.nav-links a:hover{
+    color:#00e0ff;
+}
+
+/* CONTAINER */
+.container{
+    max-width:600px;
+    margin:80px auto;
+    padding:40px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* HERO ICON */
+.hero-img{
+    width:90px;
+    height:90px;
+    margin:0 auto 15px;
+    border-radius:20px;
+    overflow:hidden;
+    border:2px solid rgba(0,224,255,0.3);
+    box-shadow:0 0 15px rgba(0,224,255,0.3);
+}
+
+.hero-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* TITLE */
+h1{
+    color:#00e0ff;
+    margin-bottom:10px;
+}
+
+p{
+    opacity:0.85;
+    margin-bottom:20px;
+}
+
+/* FORM */
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    transition:0.3s;
+}
+
+input:focus, textarea:focus{
+    box-shadow:0 0 10px rgba(0,224,255,0.4);
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#00e0ff,#00bfff);
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00e0ff;
+}
+
+/* INFO */
+.info{
+    margin-top:20px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">📊 Smart Attendance</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+</div>
+
+<!-- CONTACT BOX -->
+<div class="container">
+
+    <!-- HERO IMAGE -->
+    <div class="hero-img">
+        <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Contact">
+    </div>
+
+    <h1>Contact Us</h1>
+    <p>We are here to help you anytime 🚀</p>
+
+    <form method="POST" action="/contact">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <div class="info">
+        📧 morisima1410@gmail.com <br>
+        📞 +91 9426544602
+    </div>
+
+</div>
+
+</body>
+</html>

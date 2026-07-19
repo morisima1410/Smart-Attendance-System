@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND IMAGE */
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+      linear-gradient(rgba(2,6,23,0.85), rgba(15,23,42,0.9)),
+      url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:white;
+}
+
+/* MAIN CARD */
+.card{
+    width:420px;
+    padding:30px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.4);
+    text-align:center;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+/* AVATAR */
+.avatar{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#00e0ff,#0066ff);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:36px;
+    font-weight:bold;
+
+    margin:0 auto 15px auto;
+    box-shadow:0 0 20px rgba(0,224,255,0.5);
+}
+
+/* NAME */
+h2{
+    color:#00e0ff;
+    margin-bottom:5px;
+}
+
+/* BADGE */
+.badge{
+    display:inline-block;
+    margin-bottom:15px;
+    padding:6px 14px;
+    border-radius:20px;
+    background:#00e0ff;
+    color:black;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* INFO */
+.info{
+    text-align:left;
+    margin-top:10px;
+}
+
+.info p{
+    background:rgba(0,0,0,0.35);
+    padding:10px;
+    margin:8px 0;
+    border-radius:10px;
+    border-left:3px solid #00e0ff;
+    font-size:14px;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    gap:10px;
+}
+
+.box{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+
+    text-align:center;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.box:hover{
+    background:rgba(0,224,255,0.12);
+    transform:translateY(-5px);
+    box-shadow:0 0 15px rgba(0,224,255,0.2);
+}
+
+.box h3{
+    color:#00e0ff;
+    margin-bottom:5px;
+}
+
+/* BUTTON */
+a{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    border-radius:25px;
+    background:#00e0ff;
+    color:black;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+a:hover{
+    background:#00bfff;
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00e0ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- AVATAR -->
+    <div class="avatar">
+        {{ username[0]|upper }}
+    </div>
+
+    <!-- NAME -->
+    <h2>{{ username }}</h2>
+    <span class="badge">Active User</span>
+
+    <!-- INFO -->
+    <div class="info">
+        <p>👨 Full Name: {{ user.fullname }}</p>
+        <p>📧 Email: {{ user.email }}</p>
+        <p>📱 Phone: {{ user.phone }}</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="box">
+            <h3>{{ present }}</h3>
+            <small>Present</small>
+        </div>
+
+        <div class="box">
+            <h3>{{ absent }}</h3>
+            <small>Absent</small>
+        </div>
+
+        <div class="box">
+            <h3>{{ percent }}%</h3>
+            <small>Rate</small>
+        </div>
+    </div>
+
+    <!-- BUTTON -->
+    <a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

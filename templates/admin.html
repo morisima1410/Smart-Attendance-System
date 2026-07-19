@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020617,#0f172a,#1e3a8a);
+    color:white;
+    min-height:100vh;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+}
+
+.header h2{
+    color:#00e0ff;
+}
+
+.logout{
+    background:#ff4d4d;
+    padding:8px 18px;
+    border-radius:20px;
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.logout:hover{
+    background:#ff1a1a;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:15px;
+    width:200px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
+
+.card h3{
+    color:#00e0ff;
+    margin-bottom:10px;
+}
+
+/* TABLE */
+.table-box{
+    width:90%;
+    margin:30px auto;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:14px;
+    text-align:center;
+}
+
+th{
+    background:#1e3a8a;
+    color:#00e0ff;
+}
+
+tr:hover{
+    background:rgba(0,224,255,0.1);
+}
+
+/* BUTTONS */
+.btn{
+    padding:6px 12px;
+    border-radius:15px;
+    text-decoration:none;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.report{
+    background:#00e0ff;
+    color:black;
+}
+
+.report:hover{
+    background:#00bcd4;
+}
+
+.delete{
+    background:#ff4d4d;
+    color:white;
+}
+
+.delete:hover{
+    background:#ff1a1a;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>🛠 Admin Dashboard</h2>
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+    <div class="card">
+        <h3>👥 Total Users</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="card">
+        <h3>📅 Today Present</h3>
+        <p>{{ today_present }}</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 Total Records</h3>
+        <p>{{ total_records }}</p>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+<table>
+
+<tr>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Attendance</th>
+    <th>Actions</th>
+</tr>
+
+{% for u, d in users.items() %}
+<tr>
+    <td>{{ u }}</td>
+    <td>{{ d.email }}</td>
+
+    <td>
+        {% if u in attendance %}
+            {{ attendance[u]|length }}
+        {% else %}
+            0
+        {% endif %}
+    </td>
+
+    <td>
+        <a href="/monthly_report/{{ u }}" class="btn report">📊 Report</a>
+        <a href="/admin/delete/{{ u }}" class="btn delete"
+           onclick="return confirm('Delete user?')">❌ Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</body>
+</html>

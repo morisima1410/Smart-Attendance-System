@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    background:linear-gradient(135deg,#020617,#0f172a,#1e3a8a);
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar h2{
+    color:#00e0ff;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#00e0ff;
+    color:black;
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:30px;
+}
+
+/* TOPBAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.topbar h1{
+    font-size:24px;
+    color:#00e0ff;
+}
+
+/* CARDS */
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#00e0ff;
+    margin-bottom:10px;
+}
+
+/* CAMERA SECTION */
+.camera-box{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    margin-top:10px;
+}
+
+video{
+    width:320px;
+    border-radius:12px;
+    border:2px solid #00e0ff;
+    margin-top:15px;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#00e0ff,#00bfff);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00e0ff;
+}
+
+/* ACTIVE DOT */
+.dot{
+    width:10px;
+    height:10px;
+    background:#00ff88;
+    border-radius:50%;
+    display:inline-block;
+    margin-left:5px;
+    box-shadow:0 0 10px #00ff88;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>📊 Smart Attendance</h2>
+
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/mark_attendance_page">📸 Mark Attendance</a>
+    <a href="/records">📋 Records</a>
+    <a href="/profile">👤 Profile</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h1>Welcome {{ user.fullname }} <span class="dot"></span></h1>
+    </div>
+
+    <!-- CARDS -->
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Total Days</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Present</h3>
+            <p>{{ present }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Absent</h3>
+            <p>{{ absent }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance %</h3>
+            <p>{{ percent }}%</p>
+        </div>
+
+    </div>
+
+    <!-- CAMERA -->
+    <div class="camera-box">
+        <h3>📸 Face Attendance System</h3>
+
+        <video id="video" autoplay playsinline></video>
+
+        <button class="btn" onclick="capture()">Mark Attendance</button>
+
+        <canvas id="canvas" style="display:none;"></canvas>
+    </div>
+
+</div>
+
+<script>
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => {
+    document.getElementById("video").srcObject = stream;
+})
+.catch(err => {
+    alert("Camera access denied ❌");
+});
+
+function capture() {
+    let btn = document.querySelector(".btn");
+
+    btn.innerText = "Processing... ⏳";
+
+    let video = document.getElementById("video");
+    let canvas = document.getElementById("canvas");
+
+    canvas.width = 300;
+    canvas.height = 300;
+
+    canvas.getContext("2d").drawImage(video, 0, 0, 300, 300);
+
+    let image = canvas.toDataURL("image/png");
+
+    fetch("/mark_attendance", {
+        method: "POST",
+        body: JSON.stringify({ image: image }),
+        headers: { "Content-Type": "application/json" }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.msg);
+        location.reload();
+    });
+}
+</script>
+
+</body>
+</html>
